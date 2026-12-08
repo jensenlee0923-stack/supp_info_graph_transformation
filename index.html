@@ -1,0 +1,1942 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CCSC S5A Mathematics | </title>
+<style>
+  :root {
+    --blue: #184e9e;
+    --blue-soft: #eef4fc;
+    --amber: #c96a00;
+    --amber-soft: #fff7eb;
+    --red: #c62424;
+    --red-soft: #fff2f2;
+    --teal: #0d7d72;
+    --teal-soft: #edf9f7;
+    --purple: #6b21a8;
+    --purple-soft: #f5effc;
+    --ink: #1e293b;
+    --muted: #526071;
+    --border: #d8e1ec;
+    --bg: #f3f6fb;
+    --card: #ffffff;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.52;
+  }
+
+  .app-shell {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 14px 16px 36px;
+  }
+
+  /* Compact Header */
+  header {
+    background: linear-gradient(135deg, #10356e 0%, #1d5bb8 100%);
+    color: #fff;
+    border-radius: 14px;
+    padding: 16px 22px;
+    margin-bottom: 12px;
+    box-shadow: 0 6px 20px rgba(16, 53, 110, 0.14);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 1.24rem;
+    letter-spacing: 0.2px;
+  }
+  header .sub {
+    margin-top: 2px;
+    font-size: 0.87rem;
+    opacity: 0.92;
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-ghost {
+    border: 1px solid rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.26); }
+
+  /* 5-Subpage Stepper Nav */
+  .subpage-nav {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+  @media (max-width: 820px) {
+    .subpage-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .tab-btn {
+    border: 1.5px solid transparent;
+    background: #f8fafc;
+    color: var(--muted);
+    border-radius: 9px;
+    padding: 8px 10px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tab-btn:hover {
+    background: var(--blue-soft);
+    color: var(--blue);
+  }
+  .tab-btn.active {
+    background: var(--blue);
+    color: #fff;
+    border-color: var(--blue);
+    box-shadow: 0 3px 10px rgba(24, 78, 158, 0.24);
+  }
+  .tab-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.08);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .tab-btn.active .tab-num {
+    background: rgba(255,255,255,0.22);
+    color: #fff;
+  }
+  .tab-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  /* Subpage Container */
+  .subpage {
+    display: none;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 22px 18px;
+    box-shadow: 0 3px 14px rgba(15, 23, 42, 0.05);
+    animation: fadeIn 0.2s ease;
+  }
+  .subpage.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .page-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .kicker {
+    display: inline-block;
+    font-size: 0.73rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--blue);
+    background: var(--blue-soft);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .page-counter {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .subpage h2 {
+    margin: 4px 0 6px;
+    font-size: 1.22rem;
+    color: var(--ink);
+  }
+  .lead {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  /* Layouts */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 840px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  }
+
+  .box {
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 14px 16px;
+    background: #fafcff;
+  }
+  .box.blue { border-top: 4px solid var(--blue); background: var(--blue-soft); }
+  .box.amber { border-top: 4px solid var(--amber); background: var(--amber-soft); }
+  .box.red { border-top: 4px solid var(--red); background: var(--red-soft); }
+  .box.teal { border-top: 4px solid var(--teal); background: var(--teal-soft); }
+  .box.purple { border-top: 4px solid var(--purple); background: var(--purple-soft); }
+  .box h3 { margin: 0 0 7px; font-size: 0.96rem; }
+
+  .math {
+    font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+    font-size: 1.03em;
+  }
+  .eq-pill {
+    display: inline-block;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 2px 9px;
+    font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+    font-weight: 700;
+    margin: 2px 0;
+  }
+
+  /* Chains */
+  .chain-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    margin: 7px 0;
+    font-size: 0.88rem;
+  }
+  .node {
+    background: #fff;
+    border: 1.5px solid var(--blue);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+    font-weight: 700;
+  }
+  .node.step1 { border-color: var(--amber); background: #fffbf4; }
+  .node.final-a { border-color: var(--red); background: #fff5f5; }
+  .arrow-chip {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--muted);
+    background: #eef2f7;
+    border-radius: 999px;
+    padding: 3px 9px;
+  }
+  .arrow-chip.undo { background: #fee2e2; color: var(--red); }
+
+  /* Interactive Controls & Scrubber Bar */
+  .player-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 12px;
+  }
+  .ctrl-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .ctrl-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--ink);
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .ctrl-btn:hover { background: #eef4fc; border-color: #93b4e0; }
+  .ctrl-btn.active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+  }
+  .ctrl-btn.play {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: #fff;
+    min-width: 112px;
+  }
+  .ctrl-btn.play:hover { background: #a85600; }
+
+  .scrubber-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1 1 210px;
+    min-width: 190px;
+  }
+  .scrubber-wrap label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  input[type="range"].scrubber {
+    flex: 1;
+    accent-color: var(--blue);
+    cursor: pointer;
+    height: 6px;
+  }
+
+  /* Derivation Panel */
+  .panel-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 13px 14px;
+    display: flex;
+    flex-direction: column;
+  }
+  .deriv-step {
+    padding: 8px 11px;
+    border-radius: 8px;
+    border-left: 4px solid #cbd5e1;
+    background: #f8fafc;
+    margin-bottom: 7px;
+    font-size: 0.86rem;
+    transition: all 0.2s ease;
+  }
+  .deriv-step.lit-amber {
+    background: var(--amber-soft);
+    border-left-color: var(--amber);
+    box-shadow: 0 2px 8px rgba(201, 106, 0, 0.12);
+  }
+  .deriv-step.lit-red {
+    background: var(--red-soft);
+    border-left-color: var(--red);
+    box-shadow: 0 2px 8px rgba(198, 36, 36, 0.12);
+  }
+  .deriv-step.lit-purple {
+    background: var(--purple-soft);
+    border-left-color: var(--purple);
+    box-shadow: 0 2px 8px rgba(107, 33, 168, 0.12);
+  }
+  .step-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--blue);
+  }
+
+  /* Graph Canvas Box */
+  .canvas-wrap {
+    margin-top: auto;
+    background: #fff;
+    border: 1px solid #dbe4ef;
+    border-radius: 9px;
+    padding: 5px;
+    position: relative;
+  }
+  canvas {
+    width: 100%;
+    height: 275px;
+    display: block;
+  }
+  .canvas-hud {
+    position: absolute;
+    top: 8px;
+    right: 9px;
+    display: flex;
+    gap: 5px;
+    pointer-events: none;
+  }
+  .hud-pill {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.93);
+    border: 1px solid #d8e1ec;
+    color: var(--ink);
+  }
+  .hud-pill.live {
+    background: #fef3c7;
+    border-color: #f59e0b;
+    color: #92400e;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.79rem;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+  .swatch { width: 20px; height: 0; border-top: 3px solid var(--blue); display: inline-block; }
+  .swatch.amber { border-top: 3px dashed var(--amber); }
+  .swatch.red { border-top: 3px solid var(--red); }
+  .swatch.teal { border-top: 3px solid var(--teal); }
+  .swatch.purple { border-top: 3px solid var(--purple); }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+  th, td {
+    text-align: left;
+    padding: 7px 9px;
+    border-bottom: 1px solid #e6edf5;
+    vertical-align: top;
+  }
+  th {
+    background: var(--blue-soft);
+    color: var(--blue);
+    font-weight: 700;
+  }
+
+  /* Page 4 Case Selector Pills */
+  .case-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 12px 0;
+  }
+  .case-pill {
+    border: 1.5px solid var(--border);
+    background: #fff;
+    color: var(--ink);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.79rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .case-pill.yes { border-left: 4px solid var(--teal); }
+  .case-pill.no { border-left: 4px solid var(--red); }
+  .case-pill:hover { background: #f1f5f9; }
+  .case-pill.active.yes { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .case-pill.active.no { background: var(--red); color: #fff; border-color: var(--red); }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+  .badge-no { background: var(--red-soft); color: var(--red); border: 1px solid #f4c2c2; }
+  .badge-yes { background: var(--teal-soft); color: var(--teal); border: 1px solid #b8e4de; }
+
+  .fp-lines {
+    font-size: 0.84rem;
+    margin: 0 0 10px;
+    padding-left: 16px;
+  }
+  .fp-lines li { margin-bottom: 3px; }
+
+  /* Interactive Checker on Page 3 */
+  .checker-box {
+    margin-top: 14px;
+    border: 1.5px solid #f3c68a;
+    background: var(--amber-soft);
+    border-radius: 11px;
+    padding: 13px 16px;
+  }
+  .checker-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+    font-size: 0.87rem;
+  }
+  .checker-result {
+    margin-top: 8px;
+    padding: 8px 11px;
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    font-size: 0.85rem;
+  }
+
+  /* Self-Check (Page 5) */
+  .quiz-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    background: #fafcff;
+  }
+  .quiz-q { font-size: 0.89rem; font-weight: 600; margin-bottom: 8px; }
+  .quiz-ans {
+    display: none;
+    margin-top: 8px;
+    padding: 9px 11px;
+    border-radius: 8px;
+    background: #fff;
+    border: 1px dashed var(--blue);
+    font-size: 0.84rem;
+  }
+  .quiz-ans.show { display: block; }
+
+  /* Subpage Footer Navigation */
+  .page-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid #e6edf5;
+  }
+  .nav-step-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--ink);
+    padding: 7px 14px;
+    border-radius: 9px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .nav-step-btn:hover:not(:disabled) {
+    background: var(--blue-soft);
+    border-color: var(--blue);
+    color: var(--blue);
+  }
+  .nav-step-btn.primary {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+  }
+  .nav-step-btn.primary:hover:not(:disabled) { background: #123c7d; }
+  .nav-step-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .kbd-hint { font-size: 0.76rem; color: var(--muted); }
+
+  @media print {
+    body { background: #fff; }
+    .app-shell { max-width: 100%; padding: 0; }
+    header { background: #fff !important; color: #000 !important; border: 2px solid var(--blue); box-shadow: none; }
+    .subpage-nav, .page-footer, .btn-ghost, .player-bar, .case-picker, .quiz-toggle-btn { display: none !important; }
+    .subpage { display: block !important; page-break-after: always; box-shadow: none; border: none; padding: 8px 0; }
+    .quiz-ans { display: block !important; }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header>
+    <div>
+      <h1>CHEUNG CHUK SHAN COLLEGE &middot; S5A Mathematics</h1>
+      <div class="sub">Interactive Guide: Input Brackets &amp; Order of Transformations</div>
+    </div>
+    <div class="header-actions">
+      <button class="btn-ghost" onclick="window.print()">&#128424; Print All 5 Pages</button>
+    </div>
+  </header>
+
+  <!-- 5 SUBPAGE TABS -->
+  <nav class="subpage-nav" aria-label="Subpages">
+    <button class="tab-btn active" data-page="1"><span class="tab-num">1</span><span class="tab-label">Points vs.<br/>Equations</span></button>
+    <button class="tab-btn" data-page="2"><span class="tab-num">2</span><span class="tab-label">Forward &rarr; Undo<br/>Quiz Lab</span></button>
+    <button class="tab-btn" data-page="3"><span class="tab-num">3</span><span class="tab-label">Why the<br/>Shortcut Works</span></button>
+    <button class="tab-btn" data-page="4"><span class="tab-num">4</span><span class="tab-label">3 Rules &amp;<br/>8 Graph Cases</span></button>
+    <button class="tab-btn" data-page="5"><span class="tab-num">5</span><span class="tab-label">Dual-Method<br/>Self-Check</span></button>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- SUBPAGE 1: POINTS VS EQUATIONS -->
+  <!-- ===================================================================== -->
+  <section class="subpage active" id="page-1">
+    <div class="page-top">
+      <span class="kicker">Subpage 1 &middot; First Principle #1</span>
+      <span class="page-counter">Page 1 of 5</span>
+    </div>
+    <h2>Stop Memorizing Substitution Tricks &mdash; Start With a Single Point</h2>
+    <p class="lead">
+      Every confusion about brackets disappears the moment you separate <strong>where a point moves</strong> from <strong>how the new equation is written</strong>.
+    </p>
+
+    <div class="grid-2">
+      <div class="box blue">
+        <h3>1. What IS the Original Equation?</h3>
+        <p style="margin:0 0 8px; font-size:0.89rem;">
+          The curve <span class="math">y = f(x)</span> is just a collection of <strong>old points</strong> <span class="math">(x<sub>0</sub>, y<sub>0</sub>)</span> obeying one rule:
+        </p>
+        <div style="text-align:center; margin:8px 0;">
+          <span class="eq-pill" style="font-size:1.12rem; color:var(--blue);">y<sub>0</sub> = f(x<sub>0</sub>)</span>
+        </div>
+        <p style="margin:0; font-size:0.86rem; color:var(--muted);">
+          The function <span class="math">f(&hellip;)</span> is picky: it <strong>only</strong> accepts the <strong>old</strong> input <span class="math">x<sub>0</sub></span> and outputs the <strong>old</strong> height <span class="math">y<sub>0</sub></span>.
+        </p>
+      </div>
+
+      <div class="box amber">
+        <h3>2. Why <span class="math">y</span> Goes Forward, But <span class="math">x</span> Undoes Backwards</h3>
+        <p style="margin:0 0 6px; font-size:0.88rem;">
+          A transformation moves <span class="math">(x<sub>0</sub>, y<sub>0</sub>)</span> <strong>forward</strong> to a new point <span class="math">(x, y)</span>. To write the new equation in terms of <span class="math">x</span> and <span class="math">y</span>:
+        </p>
+        <ul style="margin:4px 0 0 18px; padding:0; font-size:0.86rem;">
+          <li><strong>Vertical (<span class="math">y</span>):</strong> We want <span class="math">y = &hellip;</span> directly, so we apply steps <strong>forward</strong> to <span class="math">y<sub>0</sub></span>.</li>
+          <li><strong>Horizontal (<span class="math">x</span>):</strong> We must feed <strong><span class="math">x<sub>0</sub></span></strong> into <span class="math">f(x<sub>0</sub>)</span>, so we must <strong>solve for <span class="math">x<sub>0</sub></span></strong> by <strong>undoing backwards</strong>!</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="box purple" style="margin-top:12px;">
+      <h3>3. The "Socks &amp; Shoes" Law (Why Brackets Appear When Undoing)</h3>
+      <p style="margin:0 0 8px; font-size:0.88rem;">
+        In the morning you put on <strong>(1) Socks</strong>, then <strong>(2) Shoes</strong>. To undo both and get back to bare feet, you must undo in <strong>reverse order</strong>: take off <strong>(2) Shoes first</strong>, then <strong>(1) Socks</strong>!
+      </p>
+      <div class="chain-row">
+        <strong style="font-size:0.82rem; min-width:165px;">Forward (Point moves):</strong>
+        <span class="node">x<sub>0</sub></span>
+        <span class="arrow-chip">Step 1</span>
+        <span class="node step1">x<sub>1</sub></span>
+        <span class="arrow-chip">Step 2</span>
+        <span class="node final-a">x (new)</span>
+      </div>
+      <div class="chain-row">
+        <strong style="font-size:0.82rem; min-width:165px; color:var(--red);">Backwards (Solve for x<sub>0</sub>):</strong>
+        <span class="node final-a">x (new)</span>
+        <span class="arrow-chip undo">Undo Step 2 FIRST</span>
+        <span class="node step1">x<sub>1</sub></span>
+        <span class="arrow-chip undo">Undo Step 1 SECOND</span>
+        <span class="node">x<sub>0</sub></span>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <button class="nav-step-btn" disabled>&larr; Previous</button>
+      <span class="kbd-hint">Tip: Use &larr; / &rarr; arrow keys to switch pages</span>
+      <button class="nav-step-btn primary" onclick="goToPage(2)">Next: Forward &rarr; Undo Quiz Lab &rarr;</button>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SUBPAGE 2: INTERACTIVE QUIZ LAB -->
+  <!-- ===================================================================== -->
+  <section class="subpage" id="page-2">
+    <div class="page-top">
+      <span class="kicker">Subpage 2 &middot; First Principle #2</span>
+      <span class="page-counter">Page 2 of 5</span>
+    </div>
+    <h2>Solving the Quiz Mystery: <span class="math">f(&minus;(x &minus; 8))</span> vs. <span class="math">f(&minus;x &minus; 8)</span></h2>
+    <p class="lead">
+      Watch the exact quiz function <span class="math">f(x) = log<sub>2</sub> x</span> (<span class="math">x &gt; 0</span>) tracking <span class="math">P(2, 1)</span>. Press <strong>Play</strong> or drag the <strong>Timeline Slider</strong> to see why the bracket is mandatory in Order A and absent in Order B.
+    </p>
+
+    <div class="player-bar">
+      <div class="ctrl-group">
+        <button class="ctrl-btn play" id="labPlayBtn">&#9654; Play Both</button>
+        <button class="ctrl-btn active" data-lab-preset="all">All Overlay</button>
+        <button class="ctrl-btn" data-lab-preset="0">Start</button>
+        <button class="ctrl-btn" data-lab-preset="1">Step 1</button>
+        <button class="ctrl-btn" data-lab-preset="2">Final</button>
+      </div>
+      <div class="scrubber-wrap">
+        <label for="labScrubber">Timeline:</label>
+        <input type="range" id="labScrubber" class="scrubber" min="0" max="200" value="200" />
+      </div>
+    </div>
+
+    <div class="legend">
+      <span class="legend-item"><span class="swatch"></span> Original <span class="math">y = log<sub>2</sub> x</span></span>
+      <span class="legend-item"><span class="swatch amber"></span> After Step 1</span>
+      <span class="legend-item"><span class="swatch red"></span> Order A Final</span>
+      <span class="legend-item"><span class="swatch purple"></span> Order B Final</span>
+    </div>
+
+    <div class="grid-2">
+      <!-- Order A -->
+      <div class="panel-card">
+        <h3 style="margin:0 0 8px; color:var(--red); font-size:0.96rem;">Order A: (1) Reflect in <span class="math">y</span>-axis &rarr; (2) Right 8</h3>
+        <div class="deriv-step" id="labA-s1">
+          <span class="step-tag">1. Point Forward:</span>
+          <span class="math">(2, 1) &rarr; (&minus;2, 1) &rarr; <strong>(6, 1)</strong></span> &nbsp;|&nbsp; <span class="math">x = &minus;x<sub>0</sub> + 8</span>
+        </div>
+        <div class="deriv-step" id="labA-s2">
+          <span class="step-tag" style="color:var(--red);">2. Undo Backwards (Bracket Appears!):</span><br/>
+          Undo <strong>&minus;8</strong> first, then <strong>&divide; &minus;1</strong>:
+          <span class="eq-pill" style="color:var(--red);">x<sub>0</sub> = &minus;(x &minus; 8) = 8 &minus; x</span>
+        </div>
+        <div class="deriv-step" style="margin-bottom:10px;">
+          <span class="step-tag">3. Result &amp; Check:</span>
+          <span class="math">y = log<sub>2</sub>(8 &minus; x)</span> (<span class="math">x &lt; 8</span>). At <span class="math">x = 6</span>: <span class="math">log<sub>2</sub>(2) = 1</span> &checkmark;
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="labCanvasA"></canvas>
+          <div class="canvas-hud">
+            <span class="hud-pill live" id="labCoordA">P''(6, 1)</span>
+            <span class="hud-pill" id="labStatusA">All Overlay</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order B -->
+      <div class="panel-card">
+        <h3 style="margin:0 0 8px; color:var(--purple); font-size:0.96rem;">Order B: (1) Right 8 &rarr; (2) Reflect in <span class="math">y</span>-axis</h3>
+        <div class="deriv-step" id="labB-s1">
+          <span class="step-tag">1. Point Forward:</span>
+          <span class="math">(2, 1) &rarr; (10, 1) &rarr; <strong>(&minus;10, 1)</strong></span> &nbsp;|&nbsp; <span class="math">x = &minus;(x<sub>0</sub> + 8)</span>
+        </div>
+        <div class="deriv-step" id="labB-s2">
+          <span class="step-tag" style="color:var(--purple);">2. Undo Backwards (No Outer Bracket!):</span><br/>
+          Undo <strong>&divide; &minus;1</strong> first, then <strong>&minus;8</strong>:
+          <span class="eq-pill" style="color:var(--purple);">x<sub>0</sub> = &minus;x &minus; 8</span>
+        </div>
+        <div class="deriv-step" style="margin-bottom:10px;">
+          <span class="step-tag">3. Result &amp; Check:</span>
+          <span class="math">y = log<sub>2</sub>(&minus;x &minus; 8)</span> (<span class="math">x &lt; &minus;8</span>). At <span class="math">x = &minus;10</span>: <span class="math">log<sub>2</sub>(2) = 1</span> &checkmark;
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="labCanvasB"></canvas>
+          <div class="canvas-hud">
+            <span class="hud-pill live" id="labCoordB">P''(&minus;10, 1)</span>
+            <span class="hud-pill" id="labStatusB">All Overlay</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <button class="nav-step-btn" onclick="goToPage(1)">&larr; Page 1: Points vs. Equations</button>
+      <span class="kbd-hint">Drag the Timeline slider to inspect any moment</span>
+      <button class="nav-step-btn primary" onclick="goToPage(3)">Next: Why the Shortcut Works &rarr;</button>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SUBPAGE 3: WHY THE SHORTCUT WORKS -->
+  <!-- ===================================================================== -->
+  <section class="subpage" id="page-3">
+    <div class="page-top">
+      <span class="kicker">Subpage 3 &middot; Bridging to Exam Speed</span>
+      <span class="page-counter">Page 3 of 5</span>
+    </div>
+    <h2>Why the "Replace Only <span class="math">x</span> in Brackets" Shortcut Actually Works</h2>
+    <p class="lead">
+      In an exam, you don't need to write <span class="math">x<sub>0</sub></span> every time. Once you know Stage 2, you can see <strong>why</strong> the textbook substitution habit builds the exact same undo-backwards expression automatically.
+    </p>
+
+    <div class="grid-2">
+      <div class="box blue">
+        <h3>Horizontal Steps Nest <em>Inside</em> <span class="math">x</span></h3>
+        <p style="margin:0 0 8px; font-size:0.86rem;">
+          Replacing <strong>only the letter <span class="math">x</span></strong> inside brackets puts Step 2 <em>deepest inside</em>, so it is evaluated <strong>first</strong> (matching "undo Step 2 first"):
+        </p>
+        <table>
+          <thead><tr><th>Order</th><th>Step 1</th><th>Step 2 (replace ONLY <span class="math">x</span>)</th><th>Final</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>Reflect <span class="math">y</span> &rarr; Right 8</strong></td>
+              <td><span class="math">f(&minus;x)</span></td>
+              <td><span class="math">f(&minus;<strong>(x &minus; 8)</strong>)</span></td>
+              <td><span class="math"><strong>f(8 &minus; x)</strong></span></td>
+            </tr>
+            <tr>
+              <td><strong>Right 8 &rarr; Reflect <span class="math">y</span></strong></td>
+              <td><span class="math">f(x &minus; 8)</span></td>
+              <td><span class="math">f(<strong>(&minus;x)</strong> &minus; 8)</span></td>
+              <td><span class="math"><strong>f(&minus;x &minus; 8)</strong></span></td>
+            </tr>
+            <tr>
+              <td><strong>Reduce &frac12; <span class="math">x</span> &rarr; Right 3</strong></td>
+              <td><span class="math">f(2x)</span></td>
+              <td><span class="math">f(2<strong>(x &minus; 3)</strong>)</span></td>
+              <td><span class="math"><strong>f(2x &minus; 6)</strong></span></td>
+            </tr>
+            <tr>
+              <td><strong>Right 3 &rarr; Reduce &frac12; <span class="math">x</span></strong></td>
+              <td><span class="math">f(x &minus; 3)</span></td>
+              <td><span class="math">f(<strong>(2x)</strong> &minus; 3)</span></td>
+              <td><span class="math"><strong>f(2x &minus; 3)</strong></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="box teal">
+        <h3>Vertical Steps Wrap <em>Outside</em> Everything</h3>
+        <p style="margin:0 0 8px; font-size:0.86rem;">
+          Because <span class="math">y</span> is already the subject, each vertical step acts on the <strong>entire current expression <span class="math">E</span></strong> from the outside:
+        </p>
+        <table>
+          <thead><tr><th>Order</th><th>Step 1</th><th>Step 2 (wrap ENTIRE <span class="math">E</span>)</th><th>Final</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>Reflect <span class="math">x</span> &rarr; Up 4</strong></td>
+              <td><span class="math">&minus;f(x)</span></td>
+              <td><span class="math">(&minus;f(x)) + 4</span></td>
+              <td><span class="math"><strong>&minus;f(x) + 4</strong></span></td>
+            </tr>
+            <tr>
+              <td><strong>Up 4 &rarr; Reflect <span class="math">x</span></strong></td>
+              <td><span class="math">f(x) + 4</span></td>
+              <td><span class="math">&minus;<strong>(f(x) + 4)</strong></span></td>
+              <td><span class="math"><strong>&minus;f(x) &minus; 4</strong></span></td>
+            </tr>
+            <tr>
+              <td><strong>Enlarge 2&times; <span class="math">y</span> &rarr; Down 4</strong></td>
+              <td><span class="math">2f(x)</span></td>
+              <td><span class="math">(2f(x)) &minus; 4</span></td>
+              <td><span class="math"><strong>2f(x) &minus; 4</strong></span></td>
+            </tr>
+            <tr>
+              <td><strong>Down 4 &rarr; Enlarge 2&times; <span class="math">y</span></strong></td>
+              <td><span class="math">f(x) &minus; 4</span></td>
+              <td><span class="math">2<strong>(f(x) &minus; 4)</strong></span></td>
+              <td><span class="math"><strong>2f(x) &minus; 8</strong></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="checker-box">
+      <strong>Interactive 1-Second Exam Sanity Check (Catch Missing Brackets Instantly):</strong>
+      <div class="checker-row">
+        <span>Test <span class="math">f(x) = log<sub>2</sub> x</span> after <strong>Reflect <span class="math">y</span> &rarr; Right 8</strong> using starting point:</span>
+        <button class="ctrl-btn active" data-chk-pt="1">(1, 0)</button>
+        <button class="ctrl-btn" data-chk-pt="2">(2, 1)</button>
+        <button class="ctrl-btn" data-chk-pt="4">(4, 2)</button>
+      </div>
+      <div class="checker-result" id="checkerOutput"></div>
+    </div>
+
+    <div class="page-footer">
+      <button class="nav-step-btn" onclick="goToPage(2)">&larr; Page 2: Forward &rarr; Undo Lab</button>
+      <span class="kbd-hint">Page 3 of 5</span>
+      <button class="nav-step-btn primary" onclick="goToPage(4)">Next: 3 Rules &amp; 8 Graph Cases &rarr;</button>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SUBPAGE 4: 3 RULES & COMPACT 1-AT-A-TIME GRAPH EXPLORER -->
+  <!-- ===================================================================== -->
+  <section class="subpage" id="page-4">
+    <div class="page-top">
+      <span class="kicker">Subpage 4 &middot; First Principle #3</span>
+      <span class="page-counter">Page 4 of 5</span>
+    </div>
+    <h2>When Can Two Transformations Be Interchanged? (Only 3 Arithmetic Rules!)</h2>
+
+    <div class="grid-3" style="margin-bottom:10px;">
+      <div class="box teal" style="padding:10px 12px;">
+        <h3 style="margin-bottom:4px; font-size:0.9rem;">Rule A: Different Axes</h3>
+        <span class="badge badge-yes">ALWAYS Interchangeable</span>
+        <p style="margin:5px 0 0; font-size:0.81rem;">One changes <span class="math">x</span>, one changes <span class="math">y</span>. They never interfere.</p>
+      </div>
+      <div class="box teal" style="padding:10px 12px;">
+        <h3 style="margin-bottom:4px; font-size:0.9rem;">Rule B: Same Axis, Same Type</h3>
+        <span class="badge badge-yes">ALWAYS Interchangeable</span>
+        <p style="margin:5px 0 0; font-size:0.81rem;">Both multiplicative (<span class="math">a(bx) = b(ax)</span>) or both additive.</p>
+      </div>
+      <div class="box red" style="padding:10px 12px;">
+        <h3 style="margin-bottom:4px; font-size:0.9rem;">Rule C: Same Axis, Mixed Types</h3>
+        <span class="badge badge-no">NEVER Interchangeable</span>
+        <p style="margin:5px 0 0; font-size:0.81rem;">Mixing &times;/&divide; with +/&minus; on the same axis: <span class="math">a(x+b) &ne; ax+b</span>.</p>
+      </div>
+    </div>
+
+    <!-- Compact 1-at-a-time Case Picker -->
+    <div class="case-picker" id="casePicker"></div>
+
+    <!-- Active Case Explorer -->
+    <div class="player-bar">
+      <div class="ctrl-group">
+        <button class="ctrl-btn play" id="casePlayBtn">&#9654; Play Case</button>
+        <button class="ctrl-btn active" data-case-preset="all">All Overlay</button>
+        <button class="ctrl-btn" data-case-preset="0">Start</button>
+        <button class="ctrl-btn" data-case-preset="1">Step 1</button>
+        <button class="ctrl-btn" data-case-preset="2">Final</button>
+      </div>
+      <div class="scrubber-wrap">
+        <label for="caseScrubber">Timeline:</label>
+        <input type="range" id="caseScrubber" class="scrubber" min="0" max="200" value="200" />
+      </div>
+    </div>
+
+    <div style="margin-bottom:10px;">
+      <div style="font-weight:700; font-size:0.98rem;" id="activeCaseTitle"></div>
+      <div style="font-size:0.84rem; color:var(--muted);" id="activeCaseSub"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel-card">
+        <div style="font-weight:700; font-size:0.9rem; color:var(--blue); margin-bottom:5px;" id="caseOrderATitle"></div>
+        <ul class="fp-lines" id="caseOrderALines"></ul>
+        <div class="canvas-wrap">
+          <canvas id="caseCanvasA"></canvas>
+          <div class="canvas-hud">
+            <span class="hud-pill live" id="caseCoordA"></span>
+            <span class="hud-pill" id="caseStatusA">All Overlay</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div style="font-weight:700; font-size:0.9rem; color:var(--blue); margin-bottom:5px;" id="caseOrderBTitle"></div>
+        <ul class="fp-lines" id="caseOrderBLines"></ul>
+        <div class="canvas-wrap">
+          <canvas id="caseCanvasB"></canvas>
+          <div class="canvas-hud">
+            <span class="hud-pill live" id="caseCoordB"></span>
+            <span class="hud-pill" id="caseStatusB">All Overlay</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <button class="nav-step-btn" onclick="goToPage(3)">&larr; Page 3: Why the Shortcut Works</button>
+      <span class="kbd-hint">Click any case pill above to compare Order 1 vs. Order 2</span>
+      <button class="nav-step-btn primary" onclick="goToPage(5)">Next: Dual-Method Self-Check &rarr;</button>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SUBPAGE 5: DUAL-METHOD SELF-CHECK -->
+  <!-- ===================================================================== -->
+  <section class="subpage" id="page-5">
+    <div class="page-top">
+      <span class="kicker">Subpage 5 &middot; Practice</span>
+      <span class="page-counter">Page 5 of 5</span>
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+      <h2 style="margin:0;">Dual-Method Self-Check</h2>
+      <button class="ctrl-btn quiz-toggle-btn" id="revealAllQuizBtn">Show All Solutions</button>
+    </div>
+    <p class="lead">
+      For each pair of transformations on <span class="math">y = f(x)</span>, first classify it using <strong>Rule A / B / C</strong>, then write <span class="math">g(x)</span>. Open any card to verify with <strong>both</strong> First Principles and the Fast Shortcut.
+    </p>
+
+    <div class="grid-2" id="quizGrid"></div>
+
+    <div class="page-footer">
+      <button class="nav-step-btn" onclick="goToPage(4)">&larr; Page 4: 3 Rules &amp; 8 Graph Cases</button>
+      <span class="kbd-hint">End of Guide</span>
+      <button class="nav-step-btn primary" onclick="goToPage(1)">&#8634; Back to Page 1</button>
+    </div>
+  </section>
+</div>
+
+<script>
+// =========================================================================
+// SUBPAGE NAVIGATION CONTROLLER
+// =========================================================================
+let currentPage = 1;
+
+function goToPage(n) {
+  currentPage = Math.max(1, Math.min(5, n));
+  stopLabAnim();
+  stopCaseAnim();
+
+  document.querySelectorAll(".subpage").forEach((sec, idx) => {
+    sec.classList.toggle("active", idx + 1 === currentPage);
+  });
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.classList.toggle("active", Number(btn.dataset.page) === currentPage);
+  });
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  requestAnimationFrame(() => {
+    if (currentPage === 2) renderLab();
+    if (currentPage === 4) renderActiveCase();
+  });
+}
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => goToPage(Number(btn.dataset.page)));
+});
+
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT") return;
+  if (e.key === "ArrowRight" && currentPage < 5) goToPage(currentPage + 1);
+  if (e.key === "ArrowLeft" && currentPage > 1) goToPage(currentPage - 1);
+});
+
+// =========================================================================
+// DATA DEFINITIONS (NO ASYMPTOTES / NO INFINITY)
+// =========================================================================
+const LAB_ORDER_A = {
+  bounds: { xmin: -6, xmax: 10, ymin: -2.2, ymax: 3.0, xStep: 2, yStep: 1 },
+  tRange: [-1.8, 2.5],
+  p0: t => [Math.pow(2, t), t],
+  p1: t => [-Math.pow(2, t), t],
+  p2: t => [8 - Math.pow(2, t), t],
+  track: [[2, 1], [-2, 1], [6, 1]],
+  mirror1: "y", mirror2: null,
+  arrow1: { label: "1: \u00d7(\u22121)", curve: 0.42 },
+  arrow2: { label: "2: +8", curve: -0.32 }
+};
+const LAB_ORDER_B = {
+  bounds: { xmin: -14, xmax: 14, ymin: -2.2, ymax: 3.0, xStep: 4, yStep: 1 },
+  tRange: [-1.8, 2.5],
+  p0: t => [Math.pow(2, t), t],
+  p1: t => [Math.pow(2, t) + 8, t],
+  p2: t => [-Math.pow(2, t) - 8, t],
+  track: [[2, 1], [10, 1], [-10, 1]],
+  mirror1: null, mirror2: "y",
+  arrow1: { label: "1: +8", curve: -0.35 },
+  arrow2: { label: "2: \u00d7(\u22121)", curve: 0.24 }
+};
+
+const CASES = [
+  {
+    id: "A1", short: "A1: Reflect y + Up 2", cat: "A", interchangeable: true,
+    title: "Case A1: Reflect in y-axis (x) + Translate Upwards by 2 (y)",
+    sub: "Rule A (Different Axes): x and y act independently. Base: f(x) = 0.5(x \u2212 3)\u00b2 + 1, tracking P(3, 1).",
+    orderA: {
+      title: "Order 1: Reflect in y-axis \u2192 Up 2",
+      lines: [
+        "Forward point: <span class='math'>x = &minus;x<sub>0</sub>, &nbsp; y = y<sub>0</sub> + 2</span> &nbsp;(P(3,1) &rarr; P'(&minus;3,1) &rarr; P''(&minus;3,3))",
+        "Undo for <span class='math'>x<sub>0</sub></span>: <span class='math'>x<sub>0</sub> = &minus;x</span> &rArr; <strong style='color:var(--teal);'>y = f(&minus;x) + 2</strong>"
+      ],
+      bounds: { xmin: -5.8, xmax: 5.8, ymin: -0.5, ymax: 6.5, xStep: 1, yStep: 1 },
+      tRange: [0, 6],
+      p0: t => [t, 0.5 * (t - 3) * (t - 3) + 1],
+      p1: t => [-t, 0.5 * (t - 3) * (t - 3) + 1],
+      p2: t => [-t, 0.5 * (t - 3) * (t - 3) + 3],
+      track: [[3, 1], [-3, 1], [-3, 3]],
+      mirror1: "y", mirror2: null,
+      arrow1: { label: "1: \u00d7(\u22121)", curve: 0 },
+      arrow2: { label: "2: +2", curve: 0 }
+    },
+    orderB: {
+      title: "Order 2: Up 2 \u2192 Reflect in y-axis",
+      lines: [
+        "Forward point: <span class='math'>y = y<sub>0</sub> + 2, &nbsp; x = &minus;x<sub>0</sub></span> &nbsp;(P(3,1) &rarr; P'(3,3) &rarr; P''(&minus;3,3))",
+        "Undo for <span class='math'>x<sub>0</sub></span>: <span class='math'>x<sub>0</sub> = &minus;x</span> &rArr; <strong style='color:var(--teal);'>y = f(&minus;x) + 2</strong>"
+      ],
+      bounds: { xmin: -5.8, xmax: 5.8, ymin: -0.5, ymax: 6.5, xStep: 1, yStep: 1 },
+      tRange: [0, 6],
+      p0: t => [t, 0.5 * (t - 3) * (t - 3) + 1],
+      p1: t => [t, 0.5 * (t - 3) * (t - 3) + 3],
+      p2: t => [-t, 0.5 * (t - 3) * (t - 3) + 3],
+      track: [[3, 1], [3, 3], [-3, 3]],
+      mirror1: null, mirror2: "y",
+      arrow1: { label: "1: +2", curve: 0 },
+      arrow2: { label: "2: \u00d7(\u22121)", curve: 0 }
+    }
+  },
+  {
+    id: "A2", short: "A2: Reduce \u00bd x + Down 3", cat: "A", interchangeable: true,
+    title: "Case A2: Reduce to \u00bd along x-axis (x) + Translate Downwards by 3 (y)",
+    sub: "Rule A (Different Axes): Scaling x never touches y. Base: f(x) = \u22120.4(x \u2212 4)\u00b2 + 5, tracking P(4, 5).",
+    orderA: {
+      title: "Order 1: Reduce \u00bd along x \u2192 Down 3",
+      lines: [
+        "Forward point: <span class='math'>x = x<sub>0</sub>/2, &nbsp; y = y<sub>0</sub> &minus; 3</span> &nbsp;(P(4,5) &rarr; P'(2,5) &rarr; P''(2,2))",
+        "Undo for <span class='math'>x<sub>0</sub></span>: <span class='math'>x<sub>0</sub> = 2x</span> &rArr; <strong style='color:var(--teal);'>y = f(2x) &minus; 3</strong>"
+      ],
+      bounds: { xmin: -0.5, xmax: 7.5, ymin: -1.5, ymax: 6.5, xStep: 1, yStep: 1 },
+      tRange: [0.3, 7.7],
+      p0: t => [t, -0.4 * (t - 4) * (t - 4) + 5],
+      p1: t => [t / 2, -0.4 * (t - 4) * (t - 4) + 5],
+      p2: t => [t / 2, -0.4 * (t - 4) * (t - 4) + 2],
+      track: [[4, 5], [2, 5], [2, 2]],
+      mirror1: null, mirror2: null,
+      arrow1: { label: "1: \u00f72", curve: 0 },
+      arrow2: { label: "2: \u22123", curve: 0 }
+    },
+    orderB: {
+      title: "Order 2: Down 3 \u2192 Reduce \u00bd along x",
+      lines: [
+        "Forward point: <span class='math'>y = y<sub>0</sub> &minus; 3, &nbsp; x = x<sub>0</sub>/2</span> &nbsp;(P(4,5) &rarr; P'(4,2) &rarr; P''(2,2))",
+        "Undo for <span class='math'>x<sub>0</sub></span>: <span class='math'>x<sub>0</sub> = 2x</span> &rArr; <strong style='color:var(--teal);'>y = f(2x) &minus; 3</strong>"
+      ],
+      bounds: { xmin: -0.5, xmax: 7.5, ymin: -1.5, ymax: 6.5, xStep: 1, yStep: 1 },
+      tRange: [0.3, 7.7],
+      p0: t => [t, -0.4 * (t - 4) * (t - 4) + 5],
+      p1: t => [t, -0.4 * (t - 4) * (t - 4) + 2],
+      p2: t => [t / 2, -0.4 * (t - 4) * (t - 4) + 2],
+      track: [[4, 5], [4, 2], [2, 2]],
+      mirror1: null, mirror2: null,
+      arrow1: { label: "1: \u22123", curve: 0 },
+      arrow2: { label: "2: \u00f72", curve: 0 }
+    }
+  },
+  {
+    id: "B1", short: "B1: Reflect y + Reduce \u00bd x", cat: "B", interchangeable: true,
+    title: "Case B1: Reflect in y-axis + Reduce to \u00bd along x-axis (Both Multiplicative on x)",
+    sub: "Rule B (Same Type): Multiplying by \u22121 and \u00bd commutes: (\u22121)(\u00bd x\u2080) = \u00bd(\u2212x\u2080). Tracking P(4, 5).",
+    orderA: {
+      title: "Order 1: Reflect in y-axis \u2192 Reduce \u00bd along x",
+      lines: [
+        "Forward: <span class='math'>x<sub>0</sub> &rarr; &minus;x<sub>0</sub> &rarr; x = &minus;x<sub>0</sub>/2</span> &nbsp;(P(4,5) &rarr; P'(&minus;4,5) &rarr; P''(&minus;2,5))",
+        "Undo: <span class='math'>x<sub>0</sub> = &minus;2x</span> &rArr; <strong style='color:var(--teal);'>y = f(&minus;2x)</strong>"
+      ],
+      bounds: { xmin: -7.5, xmax: 7.5, ymin: -0.5, ymax: 6.8, xStep: 2, yStep: 1 },
+      tRange: [0.4, 7.6],
+      p0: t => [t, -0.4 * (t - 4) * (t - 4) + 5],
+      p1: t => [-t, -0.4 * (t - 4) * (t - 4) + 5],
+      p2: t => [-t / 2, -0.4 * (t - 4) * (t - 4) + 5],
+      track: [[4, 5], [-4, 5], [-2, 5]],
+      mirror1: "y", mirror2: null,
+      arrow1: { label: "1: \u00d7(\u22121)", curve: 0.25 },
+      arrow2: { label: "2: \u00f72", curve: 0.45 }
+    },
+    orderB: {
+      title: "Order 2: Reduce \u00bd along x \u2192 Reflect in y-axis",
+      lines: [
+        "Forward: <span class='math'>x<sub>0</sub> &rarr; x<sub>0</sub>/2 &rarr; x = &minus;x<sub>0</sub>/2</span> &nbsp;(P(4,5) &rarr; P'(2,5) &rarr; P''(&minus;2,5))",
+        "Undo: <span class='math'>x<sub>0</sub> = &minus;2x</span> &rArr; <strong style='color:var(--teal);'>y = f(&minus;2x)</strong>"
+      ],
+      bounds: { xmin: -7.5, xmax: 7.5, ymin: -0.5, ymax: 6.8, xStep: 2, yStep: 1 },
+      tRange: [0.4, 7.6],
+      p0: t => [t, -0.4 * (t - 4) * (t - 4) + 5],
+      p1: t => [t / 2, -0.4 * (t - 4) * (t - 4) + 5],
+      p2: t => [-t / 2, -0.4 * (t - 4) * (t - 4) + 5],
+      track: [[4, 5], [2, 5], [-2, 5]],
+      mirror1: null, mirror2: "y",
+      arrow1: { label: "1: \u00f72", curve: -0.45 },
+      arrow2: { label: "2: \u00d7(\u22121)", curve: 0.35 }
+    }
+  },
+  {
+    id: "B2", short: "B2: Reflect x + Enlarge 3\u00d7 y", cat: "B", interchangeable: true,
+    title: "Case B2: Reflect in x-axis + Enlarge 3\u00d7 along y-axis (Both Multiplicative on y)",
+    sub: "Rule B (Same Type): Multiplying y\u2080 by \u22121 and 3 commutes: 3(\u2212y\u2080) = \u2212(3y\u2080). Tracking P(2, 5).",
+    orderA: {
+      title: "Order 1: Reflect in x-axis \u2192 Enlarge 3\u00d7 along y",
+      lines: [
+        "Forward: <span class='math'>y<sub>0</sub> &rarr; &minus;y<sub>0</sub> &rarr; y = 3(&minus;y<sub>0</sub>) = &minus;3y<sub>0</sub></span> &nbsp;(P(2,5) &rarr; P'(2,&minus;5) &rarr; P''(2,&minus;15))",
+        "Equation: <strong style='color:var(--teal);'>y = &minus;3f(x)</strong>"
+      ],
+      bounds: { xmin: -0.8, xmax: 4.8, ymin: -17.5, ymax: 17.5, xStep: 1, yStep: 5 },
+      tRange: [-1.2, 5.2],
+      p0: t => [t, -0.5 * (t - 2) * (t - 2) + 5],
+      p1: t => [t, -(-0.5 * (t - 2) * (t - 2) + 5)],
+      p2: t => [t, -3 * (-0.5 * (t - 2) * (t - 2) + 5)],
+      track: [[2, 5], [2, -5], [2, -15]],
+      mirror1: "x", mirror2: null,
+      arrow1: { label: "1: \u00d7(\u22121)", curve: 0.3 },
+      arrow2: { label: "2: \u00d73", curve: 0.3 }
+    },
+    orderB: {
+      title: "Order 2: Enlarge 3\u00d7 along y \u2192 Reflect in x-axis",
+      lines: [
+        "Forward: <span class='math'>y<sub>0</sub> &rarr; 3y<sub>0</sub> &rarr; y = &minus;(3y<sub>0</sub>) = &minus;3y<sub>0</sub></span> &nbsp;(P(2,5) &rarr; P'(2,15) &rarr; P''(2,&minus;15))",
+        "Equation: <strong style='color:var(--teal);'>y = &minus;3f(x)</strong>"
+      ],
+      bounds: { xmin: -0.8, xmax: 4.8, ymin: -17.5, ymax: 17.5, xStep: 1, yStep: 5 },
+      tRange: [-1.2, 5.2],
+      p0: t => [t, -0.5 * (t - 2) * (t - 2) + 5],
+      p1: t => [t, 3 * (-0.5 * (t - 2) * (t - 2) + 5)],
+      p2: t => [t, -3 * (-0.5 * (t - 2) * (t - 2) + 5)],
+      track: [[2, 5], [2, 15], [2, -15]],
+      mirror1: null, mirror2: "x",
+      arrow1: { label: "1: \u00d73", curve: -0.3 },
+      arrow2: { label: "2: \u00d7(\u22121)", curve: 0.25 }
+    }
+  },
+  {
+    id: "C1", short: "C1: Reflect y + Right 8", cat: "C", interchangeable: false,
+    title: "Case C1: Reflect in y-axis (\u00d7) + Right 8 (+) on x-axis",
+    sub: "Rule C (Mixed on x): \u2212x\u2080 + 8 \u2260 \u2212(x\u2080 + 8). Base: f(x) = log\u2082 x, tracking P(2, 1).",
+    orderA: {
+      title: "Order 1: Reflect in y-axis \u2192 Right 8",
+      lines: [
+        "Forward: <span class='math'>x = &minus;x<sub>0</sub> + 8</span> &nbsp;(P(2,1) &rarr; P'(&minus;2,1) &rarr; P''(6,1))",
+        "Undo backwards: <span class='math'>x<sub>0</sub> = &minus;(x &minus; 8) = 8 &minus; x</span> &rArr; <strong style='color:var(--red);'>y = f(8 &minus; x)</strong>"
+      ],
+      ...LAB_ORDER_A
+    },
+    orderB: {
+      title: "Order 2: Right 8 \u2192 Reflect in y-axis",
+      lines: [
+        "Forward: <span class='math'>x = &minus;(x<sub>0</sub> + 8)</span> &nbsp;(P(2,1) &rarr; P'(10,1) &rarr; P''(&minus;10,1))",
+        "Undo backwards: <span class='math'>x<sub>0</sub> = &minus;x &minus; 8</span> &rArr; <strong style='color:var(--red);'>y = f(&minus;x &minus; 8)</strong>"
+      ],
+      ...LAB_ORDER_B
+    }
+  },
+  {
+    id: "C2", short: "C2: Reduce \u00bd x + Right 3", cat: "C", interchangeable: false,
+    title: "Case C2: Reduce to \u00bd along x-axis (\u00f7) + Right 3 (+) on x-axis",
+    sub: "Rule C (Mixed on x): \u00bd x\u2080 + 3 \u2260 \u00bd(x\u2080 + 3). Base: f(x) = \u22120.5(x \u2212 4)\u00b2 + 5, tracking P(4, 5).",
+    orderA: {
+      title: "Order 1: Reduce \u00bd along x \u2192 Right 3",
+      lines: [
+        "Forward: <span class='math'>x = x<sub>0</sub>/2 + 3</span> &nbsp;(P(4,5) &rarr; P'(2,5) &rarr; P''(5,5))",
+        "Undo backwards: <span class='math'>x<sub>0</sub> = 2(x &minus; 3) = 2x &minus; 6</span> &rArr; <strong style='color:var(--red);'>y = f(2x &minus; 6)</strong>"
+      ],
+      bounds: { xmin: -0.5, xmax: 9.5, ymin: -0.5, ymax: 6.5, xStep: 1, yStep: 1 },
+      tRange: [0.6, 7.4],
+      p0: t => [t, -0.5 * (t - 4) * (t - 4) + 5],
+      p1: t => [t / 2, -0.5 * (t - 4) * (t - 4) + 5],
+      p2: t => [t / 2 + 3, -0.5 * (t - 4) * (t - 4) + 5],
+      track: [[4, 5], [2, 5], [5, 5]],
+      mirror1: null, mirror2: null,
+      arrow1: { label: "1: \u00f72", curve: 0.45 },
+      arrow2: { label: "2: +3", curve: -0.35 }
+    },
+    orderB: {
+      title: "Order 2: Right 3 \u2192 Reduce \u00bd along x",
+      lines: [
+        "Forward: <span class='math'>x = (x<sub>0</sub> + 3)/2</span> &nbsp;(P(4,5) &rarr; P'(7,5) &rarr; P''(3.5,5))",
+        "Undo backwards: <span class='math'>x<sub>0</sub> = 2x &minus; 3</span> &rArr; <strong style='color:var(--red);'>y = f(2x &minus; 3)</strong>"
+      ],
+      bounds: { xmin: -0.5, xmax: 9.5, ymin: -0.5, ymax: 6.5, xStep: 1, yStep: 1 },
+      tRange: [0.6, 7.4],
+      p0: t => [t, -0.5 * (t - 4) * (t - 4) + 5],
+      p1: t => [t + 3, -0.5 * (t - 4) * (t - 4) + 5],
+      p2: t => [(t + 3) / 2, -0.5 * (t - 4) * (t - 4) + 5],
+      track: [[4, 5], [7, 5], [3.5, 5]],
+      mirror1: null, mirror2: null,
+      arrow1: { label: "1: +3", curve: 0.38 },
+      arrow2: { label: "2: \u00f72", curve: 0.38 }
+    }
+  },
+  {
+    id: "C3", short: "C3: Reflect x + Up 4", cat: "C", interchangeable: false,
+    title: "Case C3: Reflect in x-axis (\u00d7) + Up 4 (+) on y-axis",
+    sub: "Rule C (Mixed on y): \u2212y\u2080 + 4 \u2260 \u2212(y\u2080 + 4). Base: f(x) = 2\u02e3, tracking P(0, 1).",
+    orderA: {
+      title: "Order 1: Reflect in x-axis \u2192 Up 4",
+      lines: [
+        "Forward (direct on y): <span class='math'>y = (&minus;y<sub>0</sub>) + 4</span> &nbsp;(P(0,1) &rarr; P'(0,&minus;1) &rarr; P''(0,3))",
+        "Equation: <strong style='color:var(--red);'>y = &minus;f(x) + 4</strong>"
+      ],
+      bounds: { xmin: -2.4, xmax: 2.4, ymin: -6.5, ymax: 6.5, xStep: 1, yStep: 2 },
+      tRange: [-2.3, 2.3],
+      p0: t => [t, Math.pow(2, t)],
+      p1: t => [t, -Math.pow(2, t)],
+      p2: t => [t, 4 - Math.pow(2, t)],
+      track: [[0, 1], [0, -1], [0, 3]],
+      mirror1: "x", mirror2: null,
+      arrow1: { label: "1: \u00d7(\u22121)", curve: 0.5 },
+      arrow2: { label: "2: +4", curve: 0.4 }
+    },
+    orderB: {
+      title: "Order 2: Up 4 \u2192 Reflect in x-axis",
+      lines: [
+        "Forward (direct on y): <span class='math'>y = &minus;(y<sub>0</sub> + 4) = &minus;y<sub>0</sub> &minus; 4</span> &nbsp;(P(0,1) &rarr; P'(0,5) &rarr; P''(0,&minus;5))",
+        "Equation: <strong style='color:var(--red);'>y = &minus;f(x) &minus; 4</strong>"
+      ],
+      bounds: { xmin: -2.4, xmax: 2.4, ymin: -6.5, ymax: 6.5, xStep: 1, yStep: 2 },
+      tRange: [-2.3, 1.4],
+      p0: t => [t, Math.pow(2, t)],
+      p1: t => [t, Math.pow(2, t) + 4],
+      p2: t => [t, -(Math.pow(2, t) + 4)],
+      track: [[0, 1], [0, 5], [0, -5]],
+      mirror1: null, mirror2: "x",
+      arrow1: { label: "1: +4", curve: -0.4 },
+      arrow2: { label: "2: \u00d7(\u22121)", curve: 0.28 }
+    }
+  },
+  {
+    id: "C4", short: "C4: Enlarge 2\u00d7 y + Down 4", cat: "C", interchangeable: false,
+    title: "Case C4: Enlarge 2\u00d7 along y-axis (\u00d7) + Down 4 (\u2212) on y-axis",
+    sub: "Rule C (Mixed on y): 2y\u2080 \u2212 4 \u2260 2(y\u2080 \u2212 4). Base: f(x) = \u22120.8(x \u2212 2)\u00b2 + 5, tracking P(2, 5).",
+    orderA: {
+      title: "Order 1: Enlarge 2\u00d7 along y \u2192 Down 4",
+      lines: [
+        "Forward (direct on y): <span class='math'>y = 2y<sub>0</sub> &minus; 4</span> &nbsp;(P(2,5) &rarr; P'(2,10) &rarr; P''(2,6))",
+        "Equation: <strong style='color:var(--red);'>y = 2f(x) &minus; 4</strong>"
+      ],
+      bounds: { xmin: -0.8, xmax: 4.8, ymin: -2, ymax: 11.5, xStep: 1, yStep: 2 },
+      tRange: [-0.6, 4.6],
+      p0: t => [t, -0.8 * (t - 2) * (t - 2) + 5],
+      p1: t => [t, 2 * (-0.8 * (t - 2) * (t - 2) + 5)],
+      p2: t => [t, 2 * (-0.8 * (t - 2) * (t - 2) + 5) - 4],
+      track: [[2, 5], [2, 10], [2, 6]],
+      mirror1: null, mirror2: null,
+      arrow1: { label: "1: \u00d72", curve: -0.35 },
+      arrow2: { label: "2: \u22124", curve: -0.35 }
+    },
+    orderB: {
+      title: "Order 2: Down 4 \u2192 Enlarge 2\u00d7 along y",
+      lines: [
+        "Forward (direct on y): <span class='math'>y = 2(y<sub>0</sub> &minus; 4) = 2y<sub>0</sub> &minus; 8</span> &nbsp;(P(2,5) &rarr; P'(2,1) &rarr; P''(2,2))",
+        "Equation: <strong style='color:var(--red);'>y = 2f(x) &minus; 8</strong>"
+      ],
+      bounds: { xmin: -0.8, xmax: 4.8, ymin: -2, ymax: 11.5, xStep: 1, yStep: 2 },
+      tRange: [-0.6, 4.6],
+      p0: t => [t, -0.8 * (t - 2) * (t - 2) + 5],
+      p1: t => [t, -0.8 * (t - 2) * (t - 2) + 1],
+      p2: t => [t, 2 * (-0.8 * (t - 2) * (t - 2) + 1)],
+      track: [[2, 5], [2, 1], [2, 2]],
+      mirror1: null, mirror2: null,
+      arrow1: { label: "1: \u22124", curve: 0.35 },
+      arrow2: { label: "2: \u00d72", curve: 0.55 }
+    }
+  }
+];
+
+const QUIZ = [
+  {
+    q: "1. Reflect y = f(x) in the y-axis, then translate left by 5 units.",
+    rule: "Rule C (Same axis x, mixed \u00d7 and \u2212) \u2192 NOT interchangeable",
+    inter: false,
+    fp: "Forward: <span class='math'>x = &minus;x<sub>0</sub> &minus; 5</span> &rArr; Undo: <span class='math'>x + 5 = &minus;x<sub>0</sub> &rArr; x<sub>0</sub> = &minus;(x + 5) = &minus;x &minus; 5</span>",
+    shortcut: "<span class='math'>f(x) &rarr; f(&minus;x) &rarr; f(&minus;(x + 5)) = <strong>f(&minus;x &minus; 5)</strong></span>"
+  },
+  {
+    q: "2. Translate y = f(x) left by 5 units, then reflect in the y-axis.",
+    rule: "Rule C (Same axis x, mixed \u2212 and \u00d7) \u2192 NOT interchangeable",
+    inter: false,
+    fp: "Forward: <span class='math'>x = &minus;(x<sub>0</sub> &minus; 5)</span> &rArr; Undo: <span class='math'>&minus;x = x<sub>0</sub> &minus; 5 &rArr; x<sub>0</sub> = &minus;x + 5 = 5 &minus; x</span>",
+    shortcut: "<span class='math'>f(x) &rarr; f(x + 5) &rarr; f((&minus;x) + 5) = <strong>f(5 &minus; x)</strong></span>"
+  },
+  {
+    q: "3. Reduce y = f(x) to 1/3 along the x-axis, then translate right by 4 units.",
+    rule: "Rule C (Same axis x, mixed \u00f7 and +) \u2192 NOT interchangeable",
+    inter: false,
+    fp: "Forward: <span class='math'>x = x<sub>0</sub>/3 + 4</span> &rArr; Undo: <span class='math'>x<sub>0</sub> = 3(x &minus; 4) = 3x &minus; 12</span>",
+    shortcut: "<span class='math'>f(x) &rarr; f(3x) &rarr; f(3(x &minus; 4)) = <strong>f(3x &minus; 12)</strong></span>"
+  },
+  {
+    q: "4. Translate y = f(x) right by 4 units, then reduce to 1/3 along the x-axis.",
+    rule: "Rule C (Same axis x, mixed + and \u00f7) \u2192 NOT interchangeable",
+    inter: false,
+    fp: "Forward: <span class='math'>x = (x<sub>0</sub> + 4)/3</span> &rArr; Undo: <span class='math'>3x = x<sub>0</sub> + 4 &rArr; x<sub>0</sub> = 3x &minus; 4</span>",
+    shortcut: "<span class='math'>f(x) &rarr; f(x &minus; 4) &rarr; f((3x) &minus; 4) = <strong>f(3x &minus; 4)</strong></span>"
+  },
+  {
+    q: "5. Reflect y = f(x) in the y-axis, then enlarge to 4 times along the x-axis.",
+    rule: "Rule B (Same axis x, both multiplicative) \u2192 Interchangeable",
+    inter: true,
+    fp: "Forward: <span class='math'>x = 4(&minus;x<sub>0</sub>) = &minus;4x<sub>0</sub></span> &rArr; Undo: <span class='math'>x<sub>0</sub> = &minus;x / 4</span>",
+    shortcut: "<span class='math'>f(x) &rarr; f(&minus;x) &rarr; f(&minus;(x / 4)) = <strong>f(&minus;x / 4)</strong></span>"
+  },
+  {
+    q: "6. Translate y = f(x) upwards by 6 units, then reflect in the x-axis.",
+    rule: "Rule C (Same axis y, mixed + and \u00d7) \u2192 NOT interchangeable",
+    inter: false,
+    fp: "Forward (direct on y): <span class='math'>y = &minus;(y<sub>0</sub> + 6) = &minus;y<sub>0</sub> &minus; 6</span>",
+    shortcut: "<span class='math'>f(x) &rarr; f(x) + 6 &rarr; &minus;(f(x) + 6) = <strong>&minus;f(x) &minus; 6</strong></span>"
+  }
+];
+
+// =========================================================================
+// OPTIMIZED HIGH-DPI GRAPH & ANIMATION ENGINE
+// =========================================================================
+function lerp(a, b, u) { return a + (b - a) * u; }
+function fmt(n) {
+  const r = Math.round(n * 10) / 10;
+  return Object.is(r, -0) ? "0" : String(r);
+}
+
+function drawGraph(canvas, cfg, finalColor, mode, progress) {
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  const w = Math.max(280, rect.width || 460);
+  const h = Math.max(240, rect.height || 275);
+
+  if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+  }
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+
+  const pad = { l: 34, r: 22, t: 26, b: 26 };
+  const plotW = w - pad.l - pad.r;
+  const plotH = h - pad.t - pad.b;
+  const { xmin, xmax, ymin, ymax, xStep, yStep } = cfg.bounds;
+
+  const toX = x => pad.l + ((x - xmin) / (xmax - xmin)) * plotW;
+  const toY = y => pad.t + ((ymax - y) / (ymax - ymin)) * plotH;
+
+  // Background subtle tint
+  ctx.fillStyle = "#fcfdff";
+  ctx.fillRect(pad.l, pad.t, plotW, plotH);
+
+  // Grid
+  ctx.strokeStyle = "#e8eef6";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (let x = Math.ceil(xmin / xStep) * xStep; x <= xmax + 1e-6; x += xStep) {
+    const px = toX(x);
+    ctx.moveTo(px, pad.t);
+    ctx.lineTo(px, pad.t + plotH);
+  }
+  for (let y = Math.ceil(ymin / yStep) * yStep; y <= ymax + 1e-6; y += yStep) {
+    const py = toY(y);
+    ctx.moveTo(pad.l, py);
+    ctx.lineTo(pad.l + plotW, py);
+  }
+  ctx.stroke();
+
+  // Mirror Axis Glow during active reflection step
+  const activeMirror =
+    progress !== null
+      ? (progress > 0.02 && progress < 1.0 ? cfg.mirror1 : (progress > 1.02 && progress < 1.99 ? cfg.mirror2 : null))
+      : null;
+
+  const y0 = Math.min(Math.max(toY(0), pad.t), pad.t + plotH);
+  const x0 = Math.min(Math.max(toX(0), pad.l), pad.l + plotW);
+
+  if (activeMirror === "y" && xmin <= 0 && xmax >= 0) {
+    ctx.save();
+    ctx.strokeStyle = "rgba(245, 158, 11, 0.35)";
+    ctx.lineWidth = 10;
+    ctx.beginPath();
+    ctx.moveTo(x0, pad.t);
+    ctx.lineTo(x0, pad.t + plotH);
+    ctx.stroke();
+    ctx.restore();
+  }
+  if (activeMirror === "x" && ymin <= 0 && ymax >= 0) {
+    ctx.save();
+    ctx.strokeStyle = "rgba(245, 158, 11, 0.35)";
+    ctx.lineWidth = 10;
+    ctx.beginPath();
+    ctx.moveTo(pad.l, y0);
+    ctx.lineTo(pad.l + plotW, y0);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Axes with arrowheads
+  ctx.strokeStyle = "#475569";
+  ctx.fillStyle = "#475569";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  if (ymin <= 0 && ymax >= 0) {
+    ctx.moveTo(pad.l, y0);
+    ctx.lineTo(pad.l + plotW + 8, y0);
+  }
+  if (xmin <= 0 && xmax >= 0) {
+    ctx.moveTo(x0, pad.t + plotH);
+    ctx.lineTo(x0, pad.t - 8);
+  }
+  ctx.stroke();
+
+  if (ymin <= 0 && ymax >= 0) {
+    ctx.beginPath();
+    ctx.moveTo(pad.l + plotW + 10, y0);
+    ctx.lineTo(pad.l + plotW + 4, y0 - 3.5);
+    ctx.lineTo(pad.l + plotW + 4, y0 + 3.5);
+    ctx.closePath();
+    ctx.fill();
+  }
+  if (xmin <= 0 && xmax >= 0) {
+    ctx.beginPath();
+    ctx.moveTo(x0, pad.t - 10);
+    ctx.lineTo(x0 - 3.5, pad.t - 4);
+    ctx.lineTo(x0 + 3.5, pad.t - 4);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  // Axis Labels
+  ctx.font = "11px sans-serif";
+  if (ymin <= 0 && ymax >= 0) {
+    ctx.textAlign = "left";
+    ctx.fillText("x", pad.l + plotW + 11, y0 + 4);
+    ctx.textAlign = "center";
+    for (let x = Math.ceil(xmin / xStep) * xStep; x <= xmax + 1e-6; x += xStep) {
+      if (Math.abs(x) < 1e-6) continue;
+      ctx.fillText(fmt(x), toX(x), Math.min(y0 + 14, h - 6));
+    }
+  }
+  if (xmin <= 0 && xmax >= 0) {
+    ctx.textAlign = "left";
+    ctx.fillText("y", x0 + 6, pad.t - 6);
+    ctx.textAlign = "right";
+    for (let y = Math.ceil(ymin / yStep) * yStep; y <= ymax + 1e-6; y += yStep) {
+      if (Math.abs(y) < 1e-6) continue;
+      ctx.fillText(fmt(y), Math.max(x0 - 5, 28), toY(y) + 4);
+    }
+  }
+  if (xmin <= 0 && xmax >= 0 && ymin <= 0 && ymax >= 0) {
+    ctx.textAlign = "right";
+    ctx.fillText("O", Math.max(x0 - 5, 16), Math.min(y0 + 13, h - 6));
+  }
+  ctx.textAlign = "left";
+
+  function plotCurve(fn, color, dashed, lineWidth = 2.5, alpha = 1) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(pad.l, pad.t, plotW, plotH);
+    ctx.clip();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = lineWidth;
+    ctx.globalAlpha = alpha;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.setLineDash(dashed ? [6, 4] : []);
+    ctx.beginPath();
+    const N = 160;
+    const [tMin, tMax] = cfg.tRange;
+    for (let i = 0; i <= N; i++) {
+      const t = tMin + (i / N) * (tMax - tMin);
+      const [x, y] = fn(t);
+      const px = toX(x), py = toY(y);
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawPoint(pt, color, label, dy = -10, glow = false) {
+    const px = toX(pt[0]), py = toY(pt[1]);
+    if (px < pad.l - 4 || px > pad.l + plotW + 4 || py < pad.t - 4 || py > pad.t + plotH + 4) return;
+    ctx.save();
+    if (glow) {
+      ctx.fillStyle = color;
+      ctx.globalAlpha = 0.22;
+      ctx.beginPath();
+      ctx.arc(px, py, 11, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(px, py, glow ? 5.2 : 4.3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#fff";
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    if (label) {
+      ctx.font = "bold 11px sans-serif";
+      const tw = ctx.measureText(label).width;
+      const lx = Math.min(Math.max(px - tw / 2, pad.l + 3), pad.l + plotW - tw - 3);
+      const ly = Math.min(Math.max(py + dy, pad.t + 13), pad.t + plotH - 4);
+      ctx.fillStyle = "rgba(255,255,255,0.92)";
+      ctx.fillRect(lx - 3, ly - 10, tw + 6, 13);
+      ctx.fillStyle = color;
+      ctx.fillText(label, lx, ly);
+    }
+    ctx.restore();
+  }
+
+  function drawArrow(from, to, color, label, curveAmt = 0) {
+    const x1 = toX(from[0]), y1 = toY(from[1]);
+    const x2 = toX(to[0]), y2 = toY(to[1]);
+    const dx = x2 - x1, dy = y2 - y1;
+    const dist = Math.hypot(dx, dy);
+    if (dist < 10) return;
+
+    const mx = (x1 + x2) / 2 - dy * curveAmt;
+    const my = (y1 + y2) / 2 + dx * curveAmt;
+    const sx = lerp(x1, mx, 7 / dist), sy = lerp(y1, my, 7 / dist);
+    const ex = lerp(x2, mx, 9 / dist), ey = lerp(y2, my, 9 / dist);
+
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 1.9;
+    ctx.beginPath();
+    ctx.moveTo(sx, sy);
+    ctx.quadraticCurveTo(mx, my, ex, ey);
+    ctx.stroke();
+
+    const angle = Math.atan2(ey - my, ex - mx);
+    const headLen = 7.5;
+    ctx.beginPath();
+    ctx.moveTo(ex, ey);
+    ctx.lineTo(ex - headLen * Math.cos(angle - Math.PI / 6), ey - headLen * Math.sin(angle - Math.PI / 6));
+    ctx.lineTo(ex - headLen * Math.cos(angle + Math.PI / 6), ey - headLen * Math.sin(angle + Math.PI / 6));
+    ctx.closePath();
+    ctx.fill();
+
+    if (label) {
+      const lx = 0.25 * sx + 0.5 * mx + 0.25 * ex;
+      const ly = 0.25 * sy + 0.5 * my + 0.25 * ey;
+      ctx.font = "bold 10.5px sans-serif";
+      const tw = ctx.measureText(label).width;
+      const bx = Math.min(Math.max(lx - tw / 2, pad.l + 3), pad.l + plotW - tw - 3);
+      const by = Math.min(Math.max(ly - 4, pad.t + 13), pad.t + plotH - 4);
+      ctx.fillStyle = "rgba(255,255,255,0.92)";
+      ctx.fillRect(bx - 3, by - 9, tw + 6, 12);
+      ctx.fillStyle = color;
+      ctx.fillText(label, bx, by);
+    }
+    ctx.restore();
+  }
+
+  function drawTrail(from, to, color) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.setLineDash([4, 4]);
+    ctx.globalAlpha = 0.65;
+    ctx.beginPath();
+    ctx.moveTo(toX(from[0]), toY(from[1]));
+    ctx.lineTo(toX(to[0]), toY(to[1]));
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  const [P0, P1, P2] = cfg.track;
+
+  // Interactive Scrubber / Animation Mode
+  if (progress !== null) {
+    plotCurve(cfg.p0, "#184e9e", false, 2.0, 0.32);
+    drawPoint(P0, "#184e9e", `P(${fmt(P0[0])},${fmt(P0[1])})`, -10, false);
+
+    if (progress <= 1) {
+      const u = progress;
+      const curPt = [lerp(P0[0], P1[0], u), lerp(P0[1], P1[1], u)];
+      drawTrail(P0, curPt, "#c96a00");
+      plotCurve(t => {
+        const a = cfg.p0(t), b = cfg.p1(t);
+        return [lerp(a[0], b[0], u), lerp(a[1], b[1], u)];
+      }, "#c96a00", false, 3.0, 1);
+      drawPoint(curPt, "#c96a00", `(${fmt(curPt[0])}, ${fmt(curPt[1])})`, 16, true);
+      return curPt;
+    } else {
+      const u = Math.min(1, progress - 1);
+      const curPt = [lerp(P1[0], P2[0], u), lerp(P1[1], P2[1], u)];
+      plotCurve(cfg.p1, "#c96a00", true, 2.0, 0.55);
+      drawPoint(P1, "#c96a00", `P'(${fmt(P1[0])},${fmt(P1[1])})`, 16, false);
+      drawTrail(P1, curPt, finalColor);
+      plotCurve(t => {
+        const a = cfg.p1(t), b = cfg.p2(t);
+        return [lerp(a[0], b[0], u), lerp(a[1], b[1], u)];
+      }, finalColor, false, 3.0, 1);
+      drawPoint(curPt, finalColor, `(${fmt(curPt[0])}, ${fmt(curPt[1])})`, -11, true);
+      return curPt;
+    }
+  }
+
+  // Static Preset Mode ("all", "0", "1", "2")
+  const show1 = mode === "all" || mode === "1" || mode === "2";
+  const show2 = mode === "all" || mode === "2";
+
+  plotCurve(cfg.p0, "#184e9e", false, 2.4, mode === "0" ? 1 : 0.8);
+  if (show1) plotCurve(cfg.p1, "#c96a00", true, 2.3, mode === "1" ? 1 : 0.8);
+  if (show2) plotCurve(cfg.p2, finalColor, false, 2.8, 1);
+
+  if (show1) drawArrow(P0, P1, "#c96a00", cfg.arrow1.label, cfg.arrow1.curve);
+  if (show2) drawArrow(P1, P2, finalColor, cfg.arrow2.label, cfg.arrow2.curve);
+
+  drawPoint(P0, "#184e9e", `P(${fmt(P0[0])},${fmt(P0[1])})`, -10, mode === "0");
+  if (show1) drawPoint(P1, "#c96a00", `P'(${fmt(P1[0])},${fmt(P1[1])})`, 16, mode === "1");
+  if (show2) drawPoint(P2, finalColor, `P''(${fmt(P2[0])},${fmt(P2[1])})`, -10, mode === "2" || mode === "all");
+
+  return mode === "0" ? P0 : (mode === "1" ? P1 : P2);
+}
+
+// =========================================================================
+// SUBPAGE 2: LAB CONTROLLER (WITH SCRUBBER + SYNCED HIGHLIGHTS)
+// =========================================================================
+let labMode = "all";
+let labProgress = null;
+let labRaf = null;
+
+function setLabHighlights(p) {
+  const a1 = document.getElementById("labA-s1"), a2 = document.getElementById("labA-s2");
+  const b1 = document.getElementById("labB-s1"), b2 = document.getElementById("labB-s2");
+  [a1, a2, b1, b2].forEach(el => el.classList.remove("lit-amber", "lit-red", "lit-purple"));
+  if (p === null) {
+    a2.classList.add("lit-red");
+    b2.classList.add("lit-purple");
+  } else if (p <= 1) {
+    a1.classList.add("lit-amber");
+    b1.classList.add("lit-amber");
+  } else {
+    a2.classList.add("lit-red");
+    b2.classList.add("lit-purple");
+  }
+}
+
+function renderLab() {
+  const ptA = drawGraph(document.getElementById("labCanvasA"), LAB_ORDER_A, "#c62424", labMode, labProgress);
+  const ptB = drawGraph(document.getElementById("labCanvasB"), LAB_ORDER_B, "#6b21a8", labMode, labProgress);
+  setLabHighlights(labProgress);
+
+  let status = "All Overlay";
+  if (labProgress !== null) status = labProgress <= 1 ? "Step 1 Active" : "Step 2 Active";
+  else if (labMode === "0") status = "Start";
+  else if (labMode === "1") status = "After Step 1";
+  else if (labMode === "2") status = "Final Curve";
+
+  document.getElementById("labStatusA").textContent = status;
+  document.getElementById("labStatusB").textContent = status;
+  document.getElementById("labCoordA").textContent = `(${fmt(ptA[0])}, ${fmt(ptA[1])})`;
+  document.getElementById("labCoordB").textContent = `(${fmt(ptB[0])}, ${fmt(ptB[1])})`;
+}
+
+function stopLabAnim() {
+  if (labRaf) { cancelAnimationFrame(labRaf); labRaf = null; }
+  document.getElementById("labPlayBtn").innerHTML = "&#9654; Play Both";
+}
+
+document.querySelectorAll("[data-lab-preset]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    stopLabAnim();
+    document.querySelectorAll("[data-lab-preset]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    labMode = btn.dataset.labPreset;
+    labProgress = null;
+    document.getElementById("labScrubber").value = labMode === "0" ? 0 : (labMode === "1" ? 100 : 200);
+    renderLab();
+  });
+});
+
+document.getElementById("labScrubber").addEventListener("input", e => {
+  stopLabAnim();
+  document.querySelectorAll("[data-lab-preset]").forEach(b => b.classList.remove("active"));
+  labProgress = Number(e.target.value) / 100;
+  renderLab();
+});
+
+document.getElementById("labPlayBtn").addEventListener("click", () => {
+  if (labRaf) { stopLabAnim(); return; }
+  document.querySelectorAll("[data-lab-preset]").forEach(b => b.classList.remove("active"));
+  document.getElementById("labPlayBtn").innerHTML = "&#9208; Pause";
+  const scrubber = document.getElementById("labScrubber");
+  let startVal = labProgress !== null && labProgress < 1.98 ? labProgress : 0;
+  const startTime = performance.now();
+  const speed = 0.00075; // progress units per ms
+
+  function tick(now) {
+    const p = startVal + (now - startTime) * speed;
+    if (p >= 2) {
+      labProgress = null;
+      labMode = "all";
+      scrubber.value = 200;
+      document.querySelector('[data-lab-preset="all"]').classList.add("active");
+      stopLabAnim();
+      renderLab();
+      return;
+    }
+    labProgress = p;
+    scrubber.value = Math.round(p * 100);
+    renderLab();
+    labRaf = requestAnimationFrame(tick);
+  }
+  labRaf = requestAnimationFrame(tick);
+});
+
+// =========================================================================
+// SUBPAGE 3: 1-SECOND MENTAL CHECK WIDGET
+// =========================================================================
+function updateChecker(x0) {
+  const y0 = Math.log2(x0);
+  const x1 = -x0;
+  const x2 = x1 + 8;
+  document.getElementById("checkerOutput").innerHTML = `
+    <strong>Point moves forward:</strong>
+    <span class="math">(${x0}, ${y0})</span>
+    &xrarr;<small>Reflect y</small> <span class="math">(${x1}, ${y0})</span>
+    &xrarr;<small>Right 8</small> <strong style="color:var(--blue);">(${x2}, ${y0})</strong>.<br/>
+    &bull; <strong>Correct <span class="math">log<sub>2</sub>(8 &minus; x)</span>:</strong>
+    plug <span class="math">x = ${x2}</span> &rArr; <span class="math">log<sub>2</sub>(8 &minus; ${x2}) = log<sub>2</sub>(${8 - x2}) = <strong>${y0}</strong></span> <span style="color:var(--teal); font-weight:700;">&checkmark; Matches!</span><br/>
+    &bull; <strong>Missing bracket <span class="math">log<sub>2</sub>(&minus;x &minus; 8)</span>:</strong>
+    plug <span class="math">x = ${x2}</span> &rArr; <span class="math">log<sub>2</sub>(&minus;${x2} &minus; 8) = log<sub>2</sub>(${-x2 - 8})</span> <span style="color:var(--red); font-weight:700;">&cross; Undefined (negative input)!</span>
+  `;
+}
+document.querySelectorAll("[data-chk-pt]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-chk-pt]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    updateChecker(Number(btn.dataset.chkPt));
+  });
+});
+updateChecker(1);
+
+// =========================================================================
+// SUBPAGE 4: COMPACT 1-AT-A-TIME CASE EXPLORER
+// =========================================================================
+let activeCaseIdx = 4; // Start on C1 (Reflect y + Right 8) or A1 — let's start on A1 (index 0)
+activeCaseIdx = 0;
+let caseMode = "all";
+let caseProgress = null;
+let caseRaf = null;
+
+const pickerEl = document.getElementById("casePicker");
+CASES.forEach((c, idx) => {
+  const b = document.createElement("button");
+  b.className = `case-pill ${c.interchangeable ? "yes" : "no"}${idx === activeCaseIdx ? " active" : ""}`;
+  b.textContent = c.short;
+  b.addEventListener("click", () => {
+    stopCaseAnim();
+    activeCaseIdx = idx;
+    caseMode = "all";
+    caseProgress = null;
+    document.getElementById("caseScrubber").value = 200;
+    document.querySelectorAll(".case-pill").forEach((p, i) => p.classList.toggle("active", i === idx));
+    document.querySelectorAll("[data-case-preset]").forEach(p => p.classList.toggle("active", p.dataset.casePreset === "all"));
+    loadCaseText();
+    renderActiveCase();
+  });
+  pickerEl.appendChild(b);
+});
+
+function loadCaseText() {
+  const c = CASES[activeCaseIdx];
+  const badge = c.interchangeable
+    ? `<span class="badge badge-yes">CAN Interchange</span>`
+    : `<span class="badge badge-no">CANNOT Interchange</span>`;
+  document.getElementById("activeCaseTitle").innerHTML = `${c.title} &nbsp;${badge}`;
+  document.getElementById("activeCaseSub").textContent = c.sub;
+  document.getElementById("caseOrderATitle").textContent = c.orderA.title;
+  document.getElementById("caseOrderALines").innerHTML = c.orderA.lines.map(l => `<li>${l}</li>`).join("");
+  document.getElementById("caseOrderBTitle").textContent = c.orderB.title;
+  document.getElementById("caseOrderBLines").innerHTML = c.orderB.lines.map(l => `<li>${l}</li>`).join("");
+}
+
+function renderActiveCase() {
+  const c = CASES[activeCaseIdx];
+  const color = c.interchangeable ? "#0d7d72" : "#c62424";
+  const ptA = drawGraph(document.getElementById("caseCanvasA"), c.orderA, color, caseMode, caseProgress);
+  const ptB = drawGraph(document.getElementById("caseCanvasB"), c.orderB, color, caseMode, caseProgress);
+
+  let status = "All Overlay";
+  if (caseProgress !== null) status = caseProgress <= 1 ? "Step 1 Active" : "Step 2 Active";
+  else if (caseMode === "0") status = "Start";
+  else if (caseMode === "1") status = "After Step 1";
+  else if (caseMode === "2") status = "Final Curve";
+
+  document.getElementById("caseStatusA").textContent = status;
+  document.getElementById("caseStatusB").textContent = status;
+  document.getElementById("caseCoordA").textContent = `(${fmt(ptA[0])}, ${fmt(ptA[1])})`;
+  document.getElementById("caseCoordB").textContent = `(${fmt(ptB[0])}, ${fmt(ptB[1])})`;
+}
+
+function stopCaseAnim() {
+  if (caseRaf) { cancelAnimationFrame(caseRaf); caseRaf = null; }
+  document.getElementById("casePlayBtn").innerHTML = "&#9654; Play Case";
+}
+
+document.querySelectorAll("[data-case-preset]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    stopCaseAnim();
+    document.querySelectorAll("[data-case-preset]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    caseMode = btn.dataset.casePreset;
+    caseProgress = null;
+    document.getElementById("caseScrubber").value = caseMode === "0" ? 0 : (caseMode === "1" ? 100 : 200);
+    renderActiveCase();
+  });
+});
+
+document.getElementById("caseScrubber").addEventListener("input", e => {
+  stopCaseAnim();
+  document.querySelectorAll("[data-case-preset]").forEach(b => b.classList.remove("active"));
+  caseProgress = Number(e.target.value) / 100;
+  renderActiveCase();
+});
+
+document.getElementById("casePlayBtn").addEventListener("click", () => {
+  if (caseRaf) { stopCaseAnim(); return; }
+  document.querySelectorAll("[data-case-preset]").forEach(b => b.classList.remove("active"));
+  document.getElementById("casePlayBtn").innerHTML = "&#9208; Pause";
+  const scrubber = document.getElementById("caseScrubber");
+  let startVal = caseProgress !== null && caseProgress < 1.98 ? caseProgress : 0;
+  const startTime = performance.now();
+  const speed = 0.00075;
+
+  function tick(now) {
+    const p = startVal + (now - startTime) * speed;
+    if (p >= 2) {
+      caseProgress = null;
+      caseMode = "all";
+      scrubber.value = 200;
+      document.querySelector('[data-case-preset="all"]').classList.add("active");
+      stopCaseAnim();
+      renderActiveCase();
+      return;
+    }
+    caseProgress = p;
+    scrubber.value = Math.round(p * 100);
+    renderActiveCase();
+    caseRaf = requestAnimationFrame(tick);
+  }
+  caseRaf = requestAnimationFrame(tick);
+});
+
+loadCaseText();
+
+// =========================================================================
+// SUBPAGE 5: SELF-CHECK
+// =========================================================================
+const quizGrid = document.getElementById("quizGrid");
+QUIZ.forEach((item, idx) => {
+  const div = document.createElement("div");
+  div.className = "quiz-item";
+  const badge = item.inter
+    ? `<span class="badge badge-yes">${item.rule}</span>`
+    : `<span class="badge badge-no">${item.rule}</span>`;
+  div.innerHTML = `
+    <div class="quiz-q">${item.q}</div>
+    <button class="ctrl-btn quiz-toggle-btn" data-q="${idx}">Show Solution</button>
+    <div class="quiz-ans" id="qa-${idx}">
+      <div style="margin-bottom:5px;">${badge}</div>
+      <div><strong>First Principles:</strong> ${item.fp}</div>
+      <div style="margin-top:3px;"><strong>Fast Shortcut:</strong> ${item.shortcut}</div>
+    </div>
+  `;
+  const btn = div.querySelector("button");
+  const ans = div.querySelector(".quiz-ans");
+  btn.addEventListener("click", () => {
+    const open = ans.classList.toggle("show");
+    btn.textContent = open ? "Hide Solution" : "Show Solution";
+  });
+  quizGrid.appendChild(div);
+});
+
+let allOpen = false;
+document.getElementById("revealAllQuizBtn").addEventListener("click", e => {
+  allOpen = !allOpen;
+  document.querySelectorAll(".quiz-ans").forEach(a => a.classList.toggle("show", allOpen));
+  document.querySelectorAll("[data-q]").forEach(b => b.textContent = allOpen ? "Hide Solution" : "Show Solution");
+  e.target.textContent = allOpen ? "Hide All Solutions" : "Show All Solutions";
+});
+
+window.addEventListener("resize", () => {
+  if (currentPage === 2) renderLab();
+  if (currentPage === 4) renderActiveCase();
+});
+window.addEventListener("beforeprint", () => {
+  renderLab();
+  renderActiveCase();
+});
+</script>
+</body>
+</html>
